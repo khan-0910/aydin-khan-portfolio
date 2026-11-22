@@ -37,7 +37,7 @@ const LANGUAGES = [
 export default function About() {
   return (
     <section id="about" className="relative py-20 sm:py-24" aria-label="About Aydin Khan">
-      <DoodleSlot className="left-8 bottom-24">
+      <DoodleSlot className="right-8 top-24">
         <MechanicalDoodle />
       </DoodleSlot>
       <div className="mx-auto max-w-7xl px-6 sm:px-10">
@@ -67,11 +67,11 @@ export default function About() {
                 whileHover={{ rotate: 0, y: -4, scale: 1.04 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ delay: i * 0.07, type: "spring", stiffness: 320, damping: 18 }}
-                className="pop rounded-2xl px-4 py-2.5 text-navy"
+                className="pop rounded-2xl px-4 py-2.5 text-[#1a1225]"
                 style={{ background: t.bg }}
               >
                 <span className="font-display text-base font-bold">{t.label}</span>
-                <span className="ml-2 text-sm text-navy/70">{t.note}</span>
+                <span className="ml-2 text-sm text-[#1a1225]/70">{t.note}</span>
               </motion.li>
             ))}
           </ul>

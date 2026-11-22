@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import StyleSwitch from "./StyleSwitch";
 
 const LINKS = [
   { label: "Home", href: "#home" },
@@ -69,6 +70,8 @@ export default function Navigation() {
               {l.label}
             </button>
           ))}
+          <span aria-hidden className="mx-1 h-5 w-px bg-[#4a3a63]" />
+          <StyleSwitch />
         </div>
       </motion.nav>
 
@@ -81,6 +84,9 @@ export default function Navigation() {
         >
           Aydin<span className="text-[#ff5d8f]">.</span>
         </button>
+        <div className="ml-auto mr-3">
+          <StyleSwitch compact />
+        </div>
         <button
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}

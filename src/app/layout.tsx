@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Caveat, Inter, JetBrains_Mono } from "next/font/go
 import "./globals.css";
 import SmoothScroll from "@/components/system/SmoothScroll";
 import ClickSpark from "@/components/bits/ClickSpark";
+import { SITE, STYLE_BOOT_SCRIPT } from "@/lib/siteConfig";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -70,7 +71,16 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${caveat.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      data-style={SITE.defaultStyle}
+      suppressHydrationWarning
+      className={`${bricolage.variable} ${caveat.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <head>
+        {/* applies the visitor's saved look before first paint (see src/lib/siteConfig.ts) */}
+        <script dangerouslySetInnerHTML={{ __html: STYLE_BOOT_SCRIPT }} />
+      </head>
       <body>
         <SmoothScroll />
         <ClickSpark sparkColor={["#ff5d8f", "#6d4aff", "#5fe0c0", "#ffd36e"]} shape="star" sparkCount={10} sparkSize={10} sparkRadius={34}>

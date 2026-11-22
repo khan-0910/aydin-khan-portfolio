@@ -6,9 +6,11 @@
  */
 import type { ReactNode } from "react";
 import type React from "react";
+import { SITE } from "@/lib/siteConfig";
 
 /** Positions a doodle in a section's margin. Desktop only, so it never covers content on small screens. */
 export function DoodleSlot({ className = "", children }: { className?: string; children: ReactNode }) {
+  if (!SITE.doodles) return null;
   return <div className={`pointer-events-none absolute z-10 hidden xl:block ${className}`}>{children}</div>;
 }
 

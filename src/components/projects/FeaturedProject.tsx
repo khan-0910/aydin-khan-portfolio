@@ -36,7 +36,7 @@ export default function FeaturedProject() {
         {/* story side */}
         <div className="flex flex-col p-6 sm:p-10">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="pop flex items-center gap-2 rounded-full bg-[#d0f4e6] px-3 py-1 text-xs font-bold text-navy">
+            <span className="pop flex items-center gap-2 rounded-full bg-[#d0f4e6] px-3 py-1 text-xs font-bold text-[#1a1225]">
               <span className="relative flex h-2 w-2" aria-hidden>
                 {!reduced && <span className="absolute inset-0 animate-ping rounded-full bg-cyan opacity-60" />}
                 <span className="relative h-2 w-2 rounded-full bg-cyan" />
@@ -89,7 +89,7 @@ export default function FeaturedProject() {
                 className="pop rounded-2xl p-3"
                 style={{ background: f.bg }}
               >
-                <dd className="font-display text-3xl font-extrabold text-navy">{f.n}</dd>
+                <dd className="font-display text-3xl font-extrabold text-[#1a1225]">{f.n}</dd>
                 <dt className="mt-1 text-[12px] leading-snug text-[#352b48]">{f.label}</dt>
               </motion.div>
             ))}

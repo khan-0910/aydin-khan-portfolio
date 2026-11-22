@@ -7,11 +7,13 @@ import ProjectShowcase from "@/components/projects/ProjectShowcase";
 import Activities from "@/components/activities/Activities";
 import Contact from "@/components/contact/Contact";
 import ScrollVelocity from "@/components/bits/ScrollVelocity";
+import ScrollRobot from "@/components/system/ScrollRobot";
 
 export default function Home() {
   return (
     <Provider>
       <Navigation />
+      <ScrollRobot />
       <main className="theme-mat">
         <Hero />
         <About />
@@ -23,7 +25,7 @@ export default function Home() {
             velocity={40}
             fadeEdges
             outlineAlternate
-            color="#2b2140"
+            color="var(--color-navy)"
             separator={<span style={{ color: "#ff5d8f" }}>✦</span>}
             gap={28}
             fontSize="clamp(2rem, 6vw, 4.5rem)"

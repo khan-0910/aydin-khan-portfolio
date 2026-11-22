@@ -491,3 +491,210 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* ============================================================
+   STYLE MODES  (html[data-style] — set by src/lib/siteConfig.ts)
+   "day" is everything above. "night" and "notebook" redefine the
+   same tokens, so every section follows without code changes.
+   ============================================================ */
+
+/* the switch's circular reveal (View Transitions; ignored where unsupported) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: style-reveal 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes style-reveal {
+  from { clip-path: circle(0 at var(--reveal-x, 50%) var(--reveal-y, 0)); }
+  to { clip-path: circle(var(--reveal-r, 150vmax) at var(--reveal-x, 50%) var(--reveal-y, 0)); }
+}
+
+/* ---------------- LIGHTS OFF ---------------- */
+html[data-style="night"] {
+  color-scheme: dark;
+}
+html[data-style="night"] body {
+  background: #0f0a18;
+}
+html[data-style="night"] .theme-mat,
+html[data-style="night"] .theme-light,
+html[data-style="night"] .theme-pale,
+html[data-style="night"] .bg-mint {
+  --color-navy: #f6eefc;
+  --color-paper: #f6eefc;
+  --color-paper-dim: #d4c8e6;
+  --color-paper-faint: #a99bc4;
+  --color-panel: #221833;
+  --color-panel-2: #2b2042;
+  --color-line: #3a2d52;
+  --color-line-2: #55447a;
+  --color-amber: #ff6fa0;
+  --color-green: #6af0cf;
+  --color-cyan: #6af0cf;
+  --color-coral: #ffa77a;
+  --color-cobalt: #b9a8ff;
+  --color-pop: #b9a8ff;
+  --color-on-amber: #160f22;
+  --color-ivory: #160f22;
+  color: var(--color-navy);
+}
+html[data-style="night"] .theme-mat { background: #120c1d; }
+html[data-style="night"] .theme-pale { background: #171026; }
+html[data-style="night"] .bg-mint { background: #0d1a1a; --color-line: #1f3b37; --color-line-2: #2c5a52; }
+html[data-style="night"] .theme-light {
+  background:
+    radial-gradient(45% 40% at 88% 15%, rgba(255, 111, 160, 0.22) 0%, transparent 70%),
+    radial-gradient(40% 40% at 5% 90%, rgba(106, 240, 207, 0.16) 0%, transparent 70%),
+    radial-gradient(30% 30% at 60% 105%, rgba(255, 211, 110, 0.14) 0%, transparent 70%),
+    #120c1d;
+}
+/* stars over the hero */
+html[data-style="night"] .theme-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 68%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 46% 14%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 42%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 76%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 92% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 82%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 55% 88%, #fff 50%, transparent 51%);
+  opacity: 0.6;
+  animation: blink 4s ease-in-out infinite;
+}
+html[data-style="night"] .marker {
+  background: linear-gradient(transparent 58%, rgba(255, 111, 160, 0.55) 58%, rgba(255, 111, 160, 0.55) 92%, transparent 92%);
+}
+html[data-style="night"] ::selection { background: #ff6fa0; color: #160f22; }
+/* sticky notes under a desk lamp; LEDs and bulbs actually glow */
+html[data-style="night"] figure.pop {
+  box-shadow: 4px 4px 0 #0a0612, 0 0 28px rgba(255, 211, 110, 0.18);
+}
+html[data-style="night"] .doodle-glow {
+  opacity: 0.9;
+  filter: blur(10px) brightness(1.4);
+}
+html[data-style="night"] .blueprint-bg,
+html[data-style="night"] .blueprint-bg-fine {
+  background-image:
+    linear-gradient(to right, rgba(246, 238, 252, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 238, 252, 0.05) 1px, transparent 1px);
+}
+
+/* ---------------- NOTEBOOK ---------------- */
+html[data-style="notebook"] body {
+  background: #f6f1e3;
+}
+html[data-style="notebook"] .theme-mat,
+html[data-style="notebook"] .theme-light,
+html[data-style="notebook"] .theme-pale,
+html[data-style="notebook"] .bg-mint {
+  --color-navy: #1c2f5a;
+  --color-paper: #1c2f5a;
+  --color-paper-dim: #34466e;
+  --color-paper-faint: #52618a;
+  --color-panel: #fffdf6;
+  --color-panel-2: #f8f3e4;
+  --color-line: #c9d5e8;
+  --color-line-2: #98abcb;
+  --color-amber: #c4302b;
+  --color-green: #1d6f52;
+  --color-cyan: #1d6f52;
+  --color-coral: #c4302b;
+  --color-cobalt: #2a4cb0;
+  --color-pop: #1c2f5a;
+  --color-on-amber: #fffdf6;
+  color: var(--color-navy);
+  /* graph paper */
+  background-color: #f6f1e3;
+  background-image:
+    linear-gradient(to right, rgba(42, 76, 176, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(42, 76, 176, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+html[data-style="notebook"] .theme-pale { background-color: #f9f3dc; }
+html[data-style="notebook"] .bg-mint { background-color: #eef3ea; }
+/* the red margin line down the hero page */
+html[data-style="notebook"] .theme-light::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: max(24px, calc(50% - 620px));
+  width: 2px;
+  background: rgba(196, 48, 43, 0.45);
+  pointer-events: none;
+}
+/* headings in handwriting, like notes in the margin */
+html[data-style="notebook"] h1,
+html[data-style="notebook"] h2 {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+html[data-style="notebook"] .marker {
+  background: linear-gradient(transparent 62%, rgba(255, 214, 92, 0.75) 62%, rgba(255, 214, 92, 0.75) 92%, transparent 92%);
+}
+/* cards become paper cut-outs: thinner pen line, soft pencil shadow */
+html[data-style="notebook"] .pop {
+  border-width: 1.5px;
+  box-shadow: 3px 4px 0 rgba(28, 47, 90, 0.18);
+}
+/* taped corners on the big project cards */
+html[data-style="notebook"] #projects .pop.rounded-3xl {
+  position: relative;
+  overflow: visible;
+}
+html[data-style="notebook"] #projects .pop.rounded-3xl::before,
+html[data-style="notebook"] #projects .pop.rounded-3xl::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  width: 90px;
+  height: 22px;
+  background: rgba(255, 236, 150, 0.85);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  z-index: 5;
+  pointer-events: none;
+}
+html[data-style="notebook"] #projects .pop.rounded-3xl::before { left: 28px; rotate: -4deg; }
+html[data-style="notebook"] #projects .pop.rounded-3xl::after { right: 28px; rotate: 3deg; }
+html[data-style="notebook"] ::selection { background: #ffd65c; color: #1c2f5a; }
+
+/* pages turn in as you scroll (scroll-driven; skipped where unsupported) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-style="notebook"] main > section:not(#home) {
+      transform-origin: top center;
+      animation: page-turn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@keyframes page-turn {
+  from { transform: perspective(1600px) rotateX(-9deg) translateY(30px); opacity: 0.35; }
+  to { transform: none; opacity: 1; }
+}
+
+/* notebook: dark panels become blue-ink card, like a notebook's back cover */
+html[data-style="notebook"] .theme-mat,
+html[data-style="notebook"] .theme-pale {
+  --color-navy-2: #1c2f5a;
+}
+html[data-style="notebook"] .theme-dark {
+  --color-panel: #1c2f5a;
+  --color-panel-2: #243a6b;
+  --color-graphite: #16264a;
+  --color-line: #34497a;
+  --color-line-2: #4a6196;
+  --color-amber: #ff8a7a;
+  --color-pop: #f6f1e3;
+}
