@@ -1,0 +1,180 @@
+/* Redesign tokens. Scoped to .v2 so the current site is untouched. */
+html:has(.v2),
+body:has(.v2) {
+  background: #1c3f31;
+}
+
+.v2 {
+  --bg: #1c3f31;          /* bottle jade */
+  --bg-2: #244c3c;        /* raised jade */
+  --fg: #edf0e4;          /* lichen white */
+  --muted: #a9c6b4;       /* sage grey */
+  --paper: #e9eee0;       /* sage paper, light sheets */
+  --ink: #0e1a14;         /* text on paper */
+  --accent: #b4f06c;      /* new-shoot green: CTA, joints, live dots */
+  --accent-ink: #3a6f22;  /* the accent when it sits on paper */
+  --line: rgb(237 240 228 / 0.16);
+  --line-ink: rgb(14 26 20 / 0.12);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.v2 ::selection {
+  background: rgb(180 240 108 / 0.35);
+  color: inherit;
+}
+
+/* display type */
+.v2 .mega {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.055em;
+  line-height: 0.82;
+}
+.v2 .silver {
+  color: var(--fg);
+}
+.v2 .label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+.v2 .tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* sheets: each section slides over the last with rounded top corners */
+.v2 .sheet {
+  position: relative;
+  z-index: 10;
+  margin-top: -48px;
+  border-radius: 48px 48px 0 0;
+}
+@media (min-width: 768px) {
+  .v2 .sheet {
+    margin-top: -56px;
+    border-radius: 60px 60px 0 0;
+  }
+}
+.v2 .sheet-light {
+  background: var(--paper);
+  color: var(--ink);
+}
+.v2 .sheet-dark {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* pill buttons */
+.v2 .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: transform 0.25s var(--ease), background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.v2 .pill:active {
+  transform: scale(0.97);
+}
+.v2 .pill-solid {
+  background: var(--accent);
+  color: var(--ink);
+  padding: 6px 6px 6px 22px;
+}
+.v2 .pill-ghost {
+  border: 1px solid currentColor;
+  padding: 11px 22px;
+}
+.v2 .pill .knob {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--fg);
+  transition: transform 0.3s var(--ease);
+}
+.v2 .pill:hover .knob {
+  transform: rotate(-45deg);
+}
+
+/* underline that grows from the left */
+.v2 .grow-line {
+  position: relative;
+}
+.v2 .grow-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+.v2 .grow-line:hover::after {
+  transform: scaleX(1);
+}
+
+/* blueprint hairlines behind the hero */
+.v2 .blueprint {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 .5H.5V48' fill='none' stroke='%23edf0e4' stroke-opacity='.07'/%3E%3C/svg%3E");
+}
+
+/* the arm's live status dot */
+@keyframes v2-blink {
+  50% { opacity: 0.25; }
+}
+.v2 .blink {
+  animation: v2-blink 1.6s steps(1) infinite;
+}
+
+.v2 :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Project diagrams: recolour the shared schematics for this page only.
+   CSS beats SVG presentation attributes, so the old site keeps its colours. */
+.v2 .sch-frame [fill="#2a1d40"] { fill: var(--bg-2); }
+.v2 .sch-frame [stroke="#2a1d40"] { stroke: var(--bg-2); }
+.v2 .sch-frame [fill="#fbf3e8"] { fill: var(--fg); }
+.v2 .sch-frame [stroke="#fbf3e8"] { stroke: var(--fg); }
+.v2 .sch-frame [fill="#b5a8ca"] { fill: var(--muted); }
+.v2 .sch-frame [stroke="#b5a8ca"] { stroke: var(--muted); }
+.v2 .sch-frame [fill="#ffb3d1"] { fill: #b4f06c; }
+.v2 .sch-frame [stroke="#ffb3d1"] { stroke: #b4f06c; }
+.v2 .sch-frame [fill="#a8f0d6"] { fill: #7fd9a8; }
+.v2 .sch-frame [stroke="#a8f0d6"] { stroke: #7fd9a8; }
+.v2 .sch-frame [fill="#fff1a6"] { fill: #e3eea0; }
+.v2 .sch-frame [stroke="#fff1a6"] { stroke: #e3eea0; }
+.v2 .sch-frame [fill="#b5dcff"] { fill: #9fd3c4; }
+.v2 .sch-frame [stroke="#b5dcff"] { stroke: #9fd3c4; }
+.v2 .sch-frame [fill="#ffcaa6"] { fill: #cfe3a8; }
+.v2 .sch-frame [stroke="#ffcaa6"] { stroke: #cfe3a8; }
+.v2 .sch-frame [fill="#dccfff"] { fill: #c2d6bf; }
+.v2 .sch-frame [stroke="#dccfff"] { stroke: #c2d6bf; }
+/* no blur glow: it repaints every frame and reads as neon */
+.v2 .sch-frame [filter] { filter: none; }
+/* cards buried under the stack stop animating */
+.v2 [data-still] .sch-frame *,
+.v2 [data-still] .sch-frame *::before { animation-play-state: paused; }
+.v2 [data-still] .sch-motion { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .v2 .blink { animation: none; }
+  .v2 .pill:hover .knob { transform: none; }
+}
