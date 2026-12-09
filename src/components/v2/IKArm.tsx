@@ -3,10 +3,10 @@
 import { useEffect, useRef } from "react";
 
 /*
- * A two-link robot arm that reaches for the cursor.
+ * A two-link robot arm that runs on its own, tracing a slow figure-eight.
  * Real inverse kinematics (law of cosines, elbow up), lerped joints,
- * a gripper that closes while you hold the mouse down, and a live readout.
- * Touch screens and idle cursors get an autonomous figure-eight instead.
+ * a gripper that closes at the top of each loop, and a live readout.
+ * It ignores the mouse.
  * Everything is written straight to the SVG from one rAF loop: no React
  * re-renders per frame.
  */
@@ -70,23 +70,14 @@ export default function IKArm({ className = "" }: { className?: string }) {
     const svg = svgRef.current;
     if (!svg) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const touch = matchMedia("(hover: none)").matches;
 
     // folded "parked" pose; the arm unfolds into tracking after load
     const cur = { a1: -Math.PI / 2 - 0.25, a2: 2.5, grip: 0 };
     const goal = { x: SX + 150, y: 200, grip: 0 };
-    let lastMove = -1e9;
     let started = performance.now();
     let visible = true;
     let raf = 0;
     let frame = 0;
-
-    const toSvg = (cx: number, cy: number) => {
-      const m = svg.getScreenCTM();
-      if (!m) return null;
-      const p = new DOMPoint(cx, cy).matrixTransform(m.inverse());
-      return { x: p.x, y: p.y };
-    };
 
     const draw = (a1: number, a2: number, grip: number, out: boolean, tx: number, ty: number) => {
       upper.current?.setAttribute("transform", `translate(${SX} ${SY}) rotate(${deg(a1).toFixed(2)})`);
@@ -125,31 +116,14 @@ export default function IKArm({ className = "" }: { className?: string }) {
       return;
     }
 
-    const onMove = (e: PointerEvent) => {
-      if (e.pointerType === "touch") return;
-      const p = toSvg(e.clientX, e.clientY);
-      if (!p) return;
-      goal.x = p.x;
-      goal.y = p.y;
-      lastMove = performance.now();
-    };
-    const onDown = (e: PointerEvent) => {
-      if (e.pointerType !== "touch") goal.grip = 1;
-    };
-    const onUp = () => {
-      goal.grip = 0;
-    };
-
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
       if (!visible) return;
       const t = (now - started) / 1000;
-      // idle or touch: trace a slow figure-eight
-      if (touch || now - lastMove > 2600) {
-        goal.x = SX + 165 * Math.sin(t * 0.55);
-        goal.y = 210 + 70 * Math.sin(t * 1.1);
-        goal.grip = (Math.sin(t * 1.1) + 1) / 2 > 0.92 ? 1 : 0;
-      }
+      // trace a slow figure-eight
+      goal.x = SX + 165 * Math.sin(t * 0.55);
+      goal.y = 210 + 70 * Math.sin(t * 1.1);
+      goal.grip = (Math.sin(t * 1.1) + 1) / 2 > 0.92 ? 1 : 0;
       const s = solve(goal.x, goal.y);
       const k = t < 0.9 ? 0 : 0.12; // hold the parked pose for a beat, then unfold
       cur.a1 += wrap(s.a1 - cur.a1) * k;
@@ -162,17 +136,11 @@ export default function IKArm({ className = "" }: { className?: string }) {
       visible = e.isIntersecting;
     });
     io.observe(svg);
-    addEventListener("pointermove", onMove, { passive: true });
-    addEventListener("pointerdown", onDown);
-    addEventListener("pointerup", onUp);
     started = performance.now();
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
-      removeEventListener("pointermove", onMove);
-      removeEventListener("pointerdown", onDown);
-      removeEventListener("pointerup", onUp);
     };
   }, []);
 
@@ -182,7 +150,7 @@ export default function IKArm({ className = "" }: { className?: string }) {
       viewBox={`0 0 ${W} ${H}`}
       className={`overflow-visible ${className}`}
       role="img"
-      aria-label="A two-joint robot arm that reaches toward your cursor, with live joint angles"
+      aria-label="A two-joint robot arm tracing a figure-eight, with live joint angles"
     >
       {/* floor with hatching, like a drawing's ground symbol */}
       <line x1="120" y1={FLOOR} x2="520" y2={FLOOR} stroke={CREAM} strokeOpacity="0.5" strokeWidth="2" />
