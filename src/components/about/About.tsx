@@ -37,7 +37,7 @@ const LANGUAGES = [
 export default function About() {
   return (
     <section id="about" className="relative py-20 sm:py-24" aria-label="About Aydin Khan">
-      <DoodleSlot className="right-8 top-24">
+      <DoodleSlot className="right-8 top-[300px]">
         <MechanicalDoodle />
       </DoodleSlot>
       <div className="mx-auto max-w-7xl px-6 sm:px-10">

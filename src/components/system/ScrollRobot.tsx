@@ -12,7 +12,9 @@ import { SITE } from "@/lib/siteConfig";
  *   projects    head screen boots up  (software)
  *   activities  kicks a ball          (football)
  *   contact     waves                 (hello)
- * Lives in the left margin on wide screens only, so it never covers content.
+ * Wide screens: always on, in the empty left margin.
+ * Laptops: there's no free margin, so it tucks into a tab on the left edge
+ * and only slides out when someone clicks it.
  */
 
 const SECTIONS = ["home", "about", "skills", "projects", "activities", "contact"] as const;
@@ -28,6 +30,8 @@ const CAPTION: Record<Stage, string> = {
 };
 
 const INK = "#1a1225";
+/** Narrowest window where the full panel fits beside the 1280px content column. */
+const WIDE = "(min-width: 1560px)";
 const SPRING = { type: "spring", stiffness: 260, damping: 16 } as const;
 
 function useStage(): number {
@@ -50,10 +54,32 @@ function useStage(): number {
   return stage;
 }
 
+function useWide(): boolean | null {
+  const [wide, setWide] = useState<boolean | null>(null);
+  useEffect(() => {
+    const mq = matchMedia(WIDE);
+    const on = () => setWide(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return wide;
+}
+
 export default function ScrollRobot() {
   const stage = useStage();
+  const wide = useWide();
   const reduced = useReducedMotion();
-  if (!SITE.robot) return null;
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [open]);
+
+  if (!SITE.robot || wide === null) return null;
 
   const has = (s: Stage) => stage >= SECTIONS.indexOf(s);
   const at = SECTIONS[stage];
@@ -73,12 +99,8 @@ export default function ScrollRobot() {
   const loop = (v: number | number[]) =>
     Array.isArray(v) && !reduced ? { duration: 0.9, repeat: Infinity, ease: "easeInOut" as const } : SPRING;
 
-  return (
-    <aside
-      aria-hidden
-      className="pointer-events-none fixed bottom-5 left-4 z-40 hidden min-[1400px]:block"
-    >
-      <div className="pop w-[156px] rounded-xl bg-[#fffdf6] px-2 pb-2 pt-3">
+  const panel = (
+      <div className="pop w-[140px] rounded-xl bg-[#fffdf6] px-2 pb-2 pt-3">
         <svg viewBox="0 0 120 130" className="w-full overflow-visible">
           {/* bench line */}
           <line x1="4" y1="122" x2="116" y2="122" stroke={INK} strokeWidth="2.5" strokeLinecap="round" />
@@ -201,6 +223,56 @@ export default function ScrollRobot() {
           </motion.p>
         </AnimatePresence>
       </div>
-    </aside>
+  );
+
+  if (wide) {
+    return (
+      <aside aria-hidden className="pointer-events-none fixed bottom-6 left-4 z-40">
+        {panel}
+      </aside>
+    );
+  }
+
+  // laptops: a slim tab on the left edge, inside the page padding
+  return (
+    <div className="fixed bottom-28 left-0 z-40 hidden lg:block">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-label={open ? "Hide the robot" : "Show the robot that builds itself as you scroll"}
+        title={open ? "Hide the robot" : "Build-a-robot"}
+        className="pop flex w-7 flex-col items-center gap-1.5 rounded-r-lg border-l-0 bg-[#fffdf6] py-2 transition-[width] hover:w-8"
+      >
+        <svg viewBox="0 0 20 20" className="w-4" aria-hidden>
+          <line x1="10" y1="1" x2="10" y2="5" stroke={INK} strokeWidth="2" />
+          <rect x="2" y="5" width="16" height="12" rx="3" fill="#2b2140" stroke={INK} strokeWidth="2" />
+          <circle cx="7" cy="11" r="1.6" fill={stage >= 3 ? "#5fe0c0" : "#b5a8ca"} />
+          <circle cx="13" cy="11" r="1.6" fill={stage >= 3 ? "#5fe0c0" : "#b5a8ca"} />
+        </svg>
+        {SECTIONS.slice(1).map((s, i) => (
+          <span
+            key={s}
+            aria-hidden
+            className="h-1.5 w-1.5 rounded-full transition-colors duration-300"
+            style={{ background: stage > i ? "#ff5d8f" : "#d6cbe3" }}
+          />
+        ))}
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            aria-hidden
+            initial={reduced ? { opacity: 0 } : { opacity: 0, x: -24 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, x: -24 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="pointer-events-none absolute bottom-0 left-10"
+          >
+            {panel}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }

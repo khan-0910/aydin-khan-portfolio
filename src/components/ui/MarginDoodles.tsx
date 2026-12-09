@@ -6,13 +6,8 @@
  */
 import type { ReactNode } from "react";
 import type React from "react";
-import { SITE } from "@/lib/siteConfig";
 
-/** Positions a doodle in a section's margin. Desktop only, so it never covers content on small screens. */
-export function DoodleSlot({ className = "", children }: { className?: string; children: ReactNode }) {
-  if (!SITE.doodles) return null;
-  return <div className={`pointer-events-none absolute z-10 hidden xl:block ${className}`}>{children}</div>;
-}
+export { DoodleSlot } from "./DoodleSlot";
 
 const INK = "#1a1225";
 const PINK = "#ff8fb4";
@@ -20,7 +15,6 @@ const MINT = "#5fe0c0";
 const LILAC = "#b3a4ff";
 const BUTTER = "#ffd36e";
 const PEACH = "#ffb38a";
-const SKY = "#9fd3ff";
 
 type NoteProps = {
   paper: string;
@@ -112,31 +106,6 @@ export function ElectricalDoodle({ className }: { className?: string }) {
       <path d="M148 46 a16 16 0 1 1 24 0 l-3 8 h-18 Z" fill="#fff6c8" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" className="doodle-led" />
       <rect x="152" y="54" width="16" height="10" rx="2" fill={LILAC} stroke={INK} strokeWidth="2.5" />
       <path d="M154 40 l3 -6 l3 6 l3 -6 l3 6" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </Note>
-  );
-}
-
-/* ---------------- data: bars that grow, a trend line and a magnifier ---------------- */
-export function DataDoodle({ className }: { className?: string }) {
-  const bars = [
-    [30, 44, MINT],
-    [58, 70, LILAC],
-    [86, 52, PINK],
-    [114, 88, BUTTER],
-  ] as const;
-  return (
-    <Note paper="#ffe2cc" tape="#dccfff" tilt={-2} caption="data, right before it becomes a chart" label="Doodle of a bar chart with a trend line and a magnifying glass" className={className}>
-      <line x1="20" y1="120" x2="150" y2="120" stroke={INK} strokeWidth="3" strokeLinecap="round" />
-      <line x1="20" y1="120" x2="20" y2="20" stroke={INK} strokeWidth="3" strokeLinecap="round" />
-      {bars.map(([x, h, c], i) => (
-        <rect key={x} x={x} y={120 - h} width="20" height={h} rx="3" fill={c} stroke={INK} strokeWidth="2.5"
-          className="doodle-bar" style={{ animationDelay: `${i * 0.25}s` }} />
-      ))}
-      <path d="M30 70 C 60 60, 80 80, 100 50 S 130 30, 140 22" fill="none" stroke="#ff5d8f" strokeWidth="3" strokeLinecap="round" strokeDasharray="1 7" />
-      {/* magnifier */}
-      <circle cx="160" cy="58" r="20" fill="#fff" fillOpacity="0.7" stroke={INK} strokeWidth="3" />
-      <path d="M150 52 a10 10 0 0 1 10 -6" fill="none" stroke={SKY} strokeWidth="3" strokeLinecap="round" />
-      <line x1="174" y1="72" x2="190" y2="90" stroke={INK} strokeWidth="6" strokeLinecap="round" />
     </Note>
   );
 }

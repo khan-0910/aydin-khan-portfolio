@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { SITE, STYLE_LABELS, STYLE_STORAGE_KEY, type SiteStyle } from "@/lib/siteConfig";
 
 /* small hand-drawn icons, one per look */
@@ -37,16 +37,33 @@ type DocWithTransition = Document & {
  */
 export default function StyleSwitch({ compact = false }: { compact?: boolean }) {
   const [current, setCurrent] = useState<SiteStyle>(SITE.defaultStyle);
+  const [hint, setHint] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const s = document.documentElement.dataset.style as SiteStyle | undefined;
     if (s && SITE.styles.includes(s)) setCurrent(s);
-  }, []);
+    // first visit only: point at the switch until it's been tried once
+    if (compact) return;
+    let tried = true;
+    try {
+      tried = localStorage.getItem(STYLE_STORAGE_KEY) !== null;
+    } catch {
+      /* storage blocked: skip the hint */
+    }
+    if (tried) return;
+    const show = setTimeout(() => setHint(true), 1600);
+    const hide = setTimeout(() => setHint(false), 14000);
+    return () => {
+      clearTimeout(show);
+      clearTimeout(hide);
+    };
+  }, [compact]);
 
   if (!SITE.showStyleSwitch || SITE.styles.length < 2) return null;
 
   const apply = (next: SiteStyle, e: React.MouseEvent<HTMLButtonElement>) => {
+    setHint(false);
     if (next === current) return;
     const root = document.documentElement;
     const commit = () => {
@@ -106,6 +123,20 @@ export default function StyleSwitch({ compact = false }: { compact?: boolean }) 
           <Icon style={s} />
         </button>
       ))}
+      <AnimatePresence>
+        {hint && (
+          <motion.span
+            aria-hidden
+            initial={{ opacity: 0, y: -6, rotate: -6 }}
+            animate={{ opacity: 1, y: 0, rotate: -3 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            className="pop pointer-events-none absolute right-0 top-full mt-4 whitespace-nowrap rounded-md bg-[#fff1b8] px-3 py-1 font-hand text-[19px] leading-tight text-[#1a1225]"
+          >
+            ↑ psst, try Lights off or Notebook
+          </motion.span>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

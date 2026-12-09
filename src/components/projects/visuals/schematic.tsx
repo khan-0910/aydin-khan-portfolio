@@ -32,7 +32,7 @@ export function Frame({
   children: ReactNode;
 }) {
   return (
-    <figure>
+    <figure className="sch-frame">
       <svg viewBox="0 0 600 400" className="h-auto w-full font-mono" role="img" aria-label={label}>
         <defs>
           <pattern id="sch-dots" width="16" height="16" patternUnits="userSpaceOnUse">
