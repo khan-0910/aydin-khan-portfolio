@@ -35,6 +35,6 @@ export const STYLE_STORAGE_KEY = "ak-style";
  */
 export const STYLE_BOOT_SCRIPT = `(function(){try{var a=${JSON.stringify(SITE.styles)},d=${JSON.stringify(
   SITE.defaultStyle
-)},s=${SITE.showStyleSwitch}?localStorage.getItem(${JSON.stringify(STYLE_STORAGE_KEY)}):null;document.documentElement.dataset.style=a.indexOf(s)>-1?s:d}catch(e){document.documentElement.dataset.style=${JSON.stringify(
+)},s=${SITE.showStyleSwitch}&&location.pathname.indexOf("/classic")>-1?localStorage.getItem(${JSON.stringify(STYLE_STORAGE_KEY)}):null;document.documentElement.dataset.style=a.indexOf(s)>-1?s:d}catch(e){document.documentElement.dataset.style=${JSON.stringify(
   SITE.defaultStyle
 )}}})();`;

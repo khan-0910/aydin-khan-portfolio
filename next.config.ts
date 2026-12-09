@@ -5,6 +5,8 @@ const isPagesBuild = process.env.IS_PAGES_BUILD === "1";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // hide the Next.js "N" badge in local dev
+  devIndicators: false,
   // Pages build: export static HTML at the project basePath.
   // Local stays a normal server build so `next start` keeps working.
   ...(isPagesBuild
